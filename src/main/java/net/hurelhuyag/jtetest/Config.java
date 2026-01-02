@@ -11,7 +11,7 @@ import org.springframework.web.servlet.ViewResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
@@ -26,7 +26,8 @@ class Config implements WebMvcConfigurer {
     TemplateEngine templateEngine(ServletContext context) throws MalformedURLException, URISyntaxException {
         var root = context.getResource("/WEB-INF/views/").toURI();
         var codeResolver = new DirectoryCodeResolver(Path.of(root));
-        return TemplateEngine.create(codeResolver, Path.of("/WEB-INF/classes/"), ContentType.Html, this.getClass().getClassLoader());
+        Path classDirectory = Path.of(System.getProperty("java.io.tmpdir"), "jte-classes");
+        return TemplateEngine.create(codeResolver, classDirectory, ContentType.Html, this.getClass().getClassLoader());
     }
 
     @Bean
